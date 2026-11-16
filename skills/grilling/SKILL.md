@@ -20,6 +20,10 @@ Agree the high-level message and actual beats of one slide before expanding copy
 
 When the shared deck is the decision log, apply approved content in place and append a separate Decision log section in native notes. Preserve spoken commentary and sources, mark unresolved copy provisional, and change only agreed slides. Use `collaborative-slide-editing` for native editing and verification.
 
+## Physical search grilling (lost items)
+
+When grilling to find a lost object, keep a numbered log in the thread. Treat places searched before the log began as unchecked: mark a place checked only when the user reports it in the thread, with who searched it and how. A photo is not a search, so never confirm from a photo that an item is absent. Name any partial lead you can see and ask for a hand search. Prioritise containers that went on the last confirmed use (bags, folders) over open rooms. Do not label a photo's location without asking.
+
 ## Load relevant detail on demand
 
 Read only the references relevant to the current task. These retain specific failure examples, recovery steps, and detailed practices; do not load the entire set for unrelated work.
