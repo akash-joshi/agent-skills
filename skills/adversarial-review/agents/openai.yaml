@@ -1,0 +1,4 @@
+interface:
+  display_name: "Adversarial review"
+  short_description: "Parallel Claude and Codex review with a fix loop"
+  default_prompt: "Use $adversarial-review to review this change independently with Claude and Codex, and fix substantive findings until only nits remain."

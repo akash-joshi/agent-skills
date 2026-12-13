@@ -61,6 +61,12 @@ Clarify gray areas in proposed work before planning. Surfaces implementation cho
 
 Use before `/ticket` on any non-trivial feature where multiple reasonable implementations exist.
 
+### 🔍 [Adversarial Review](skills/adversarial-review/)
+
+Run independent Claude and Codex reviews in parallel, check findings against the requirements, and fix substantive issues until both reviewers find only nits or no actionable findings. Supports a single read-only requirements pass when requested.
+
+Requires access to both reviewers. Follow your project’s rules for sharing source code with model providers.
+
 ### 📝 [Pull Request Descriptions](skills/pr-description/)
 
 Write pull request and merge request descriptions that lead with the human consequence, explain the conceptual change, and give reviewers trustworthy verification.
