@@ -10,7 +10,7 @@ Every recording that reaches a user, a PR description, or a design doc must be M
 ffmpeg -y -i demo.webm -c:v libx264 -crf 18 -preset slow -pix_fmt yuv420p demo.mp4 && rm demo.webm
 ```
 
-`libx264 + yuv420p` is the safe default — plays everywhere, including QuickTime. `-crf 18 -preset slow` is the right setting for UI demos because the source webm from `page.screencast` is already compressed, and any further loss shows up as blurry text and smeared cursors. Raise to `-crf 22` or switch to `-preset fast` only when the clip is many minutes long and file size matters more than sharpness.
+`libx264 + yuv420p` is the safe default — plays everywhere, including QuickTime. `-crf 18 -preset slow` is the standard setting, always — the source webm from `page.screencast` is already compressed, and any further loss shows up as blurry text and smeared cursors. Never drop to a lower quality (`-crf 22`, `-preset fast`) to save file size or encode time.
 
 ## Basic Recording
 

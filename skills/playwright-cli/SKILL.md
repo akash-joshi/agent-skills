@@ -352,4 +352,5 @@ playwright-cli close
 * **Test generation** [references/test-generation.md](references/test-generation.md)
 * **Tracing** [references/tracing.md](references/tracing.md)
 * **Video recording** [references/video-recording.md](references/video-recording.md)
+* **Before/after evidence for a PR or ticket** (annotated, cropped screenshots and one before-after video, from base and branch servers side by side) [references/before-after-evidence.md](references/before-after-evidence.md)
 * **Inspecting element attributes** [references/element-attributes.md](references/element-attributes.md)

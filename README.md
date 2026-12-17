@@ -35,17 +35,27 @@ By [Akash Joshi](https://thewriting.dev).
 
 ### 🎫 [Ticket Agent](agents/ticket.md)
 
-A custom Claude Code agent that turns a ticket ID into a reviewable merge request, one TDD commit at a time.
+A custom Claude Code agent that turns a ticket ID into a reviewed draft pull request, one TDD commit at a time.
 
 ```
 /ticket ABC-123
 ```
 
-The agent reads the ticket from your project tracker, follows linked designs and docs, explores the codebase, creates a worktree, writes a TDD-driven plan, executes it commit by commit, pushes the branch, and opens an MR. Your only job is to review the final diff.
+The end-to-end flow:
+
+1. Read the ticket, linked designs and docs, and scout the codebase.
+2. Create a worktree, clarify gray areas with [discuss](skills/discuss/), and write a TDD plan.
+3. Execute the plan commit by commit, then push.
+4. Run [recursive-review](skills/recursive-review/): Codex reviews the branch, real findings get fixed, and the loop stops when a round finds only nits. [recursive-claude-review](skills/recursive-claude-review/) runs the same loop with Claude through OpenCode.
+5. Run a requirements pass: Codex (`/codex:adversarial-review`) and a Claude subagent each try to prove the branch does not meet the ticket, in parallel.
+6. For UI changes, record a before/after demo with [playwright-cli](skills/playwright-cli/references/before-after-evidence.md): one annotated video and two cropped screenshots, from the base and the branch served side by side.
+7. Open a draft PR with a [pr-description](skills/pr-description/) body and watch CI.
+
+Your job is to review the final diff and the evidence.
 
 Full writeup: [Hand Claude a Ticket, Get Back a Merge Request](https://thewriting.dev)
 
-**Prerequisites:** Project tracker MCP server (Jira, Linear, GitHub Issues, etc.), `glab` or `gh` CLI for merge requests, Figma MCP server (optional).
+**Prerequisites:** Project tracker MCP server (Jira, Linear, GitHub Issues, etc.), `gh` or `glab` CLI, the [Codex plugin for Claude Code](https://github.com/openai/codex-plugin-cc), `playwright-cli` and `ffmpeg` for UI evidence, Figma MCP server (optional).
 
 ### 📐 [Design Doc](skills/design-doc/)
 
@@ -66,6 +76,18 @@ Use before `/ticket` on any non-trivial feature where multiple reasonable implem
 Run independent Claude and Codex reviews in parallel, check findings against the requirements, and fix substantive issues until both reviewers find only nits or no actionable findings. Supports a single read-only requirements pass when requested.
 
 Requires access to both reviewers. Follow your project’s rules for sharing source code with model providers.
+
+### 🔁 [Recursive Review](skills/recursive-review/)
+
+Run `/codex:review` on a branch in rounds. Fix the real findings each round, with a failing test first and one commit per round, and stop once a round turns up only nits. Includes a triage rule for real findings versus nits and a [reviewer-checks](skills/recursive-review/references/reviewer-checks.md) list to grow from your own team's review comments.
+
+Requires the [Codex plugin for Claude Code](https://github.com/openai/codex-plugin-cc).
+
+### 🔁 [Recursive Claude Review](skills/recursive-claude-review/)
+
+The same loop with Claude Opus as the reviewer, run through an OpenCode session. Use it as a second, independent reviewer after the Codex loop.
+
+Requires OpenCode and the [opencode-sessions](skills/opencode-sessions/) skill.
 
 ### 📝 [Pull Request Descriptions](skills/pr-description/)
 
@@ -115,7 +137,7 @@ Drive a real browser from the command line with `playwright-cli`. Navigate, clic
 "log into the staging dashboard and check the settings page renders"
 ```
 
-Nine reference guides cover the parts agents usually get wrong: reusing an authenticated session across runs, saving and loading storage state, mocking network requests, recording video and traces, and generating Playwright tests from a live session.
+Ten reference guides cover the parts agents usually get wrong: reusing an authenticated session across runs, saving and loading storage state, mocking network requests, recording video and traces, generating Playwright tests from a live session, and recording annotated before/after evidence for a PR.
 
 Requires `npm install -g @playwright/cli`, and `ffmpeg` if you want video.
 
